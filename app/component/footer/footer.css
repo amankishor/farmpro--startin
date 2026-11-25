@@ -1,0 +1,289 @@
+.farmpro-footer {
+  color: #104529;
+  background: #f9faf5;
+  font-size: clamp(13px, 1vw, 15px);
+}
+
+.farmpro-footer-body {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(155deg, #fafbf7, #f7f8f3);
+}
+
+.farmpro-footer-body::before,
+.farmpro-footer-body::after {
+  position: absolute;
+  z-index: -1;
+  top: -38px;
+  content: "";
+  pointer-events: none;
+}
+
+.farmpro-footer-body::before {
+  left: -6%;
+  width: 43%;
+  height: 83px;
+  border-bottom: 13px solid #ff9812;
+  border-radius: 0 0 72% 48%;
+  background: linear-gradient(110deg, #1d5930, #4d8934);
+  transform: rotate(-5deg);
+}
+
+.farmpro-footer-body::after {
+  right: -7%;
+  width: 32%;
+  height: 66px;
+  border-radius: 0 0 42% 74%;
+  background: linear-gradient(105deg, #518936, #14512e);
+  transform: rotate(5deg);
+}
+
+.farmpro-footer-columns {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.25fr .72fr 1.1fr 1fr;
+  width: min(1510px, calc(100% - 80px));
+  margin-inline: auto;
+  padding: clamp(30px, 3.6vw, 53px) 0 16px;
+}
+
+.farmpro-footer-columns > * {
+  min-width: 0;
+}
+
+.farmpro-footer-brand {
+  padding-right: clamp(16px, 2.4vw, 36px);
+}
+.farmpro-footer-logo {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  margin: 4px 0 8px -7px;
+}
+.farmpro-footer-brand p,
+.farmpro-footer-column p {
+  line-height: 1.55;
+  max-width: 33ch;
+}
+.farmpro-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+.farmpro-footer-socials li {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: #195b33;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.farmpro-footer-column {
+  padding-inline: clamp(14px, 2vw, 30px);
+  border-left: 1px solid #d8e1d3;
+}
+.farmpro-footer-column:last-child {
+  padding-right: 0;
+}
+.farmpro-footer-column h2 {
+  margin: 0 0 12px;
+  font-size: clamp(17px, 1.48vw, 23px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.farmpro-footer-column h2::after {
+  display: block;
+  width: 43px;
+  height: 4px;
+  margin-top: 7px;
+  border-radius: 4px;
+  background: #ff8d0a;
+  content: "";
+}
+.farmpro-footer-links,
+.farmpro-footer-contact {
+  display: grid;
+  gap: 8px;
+}
+.farmpro-footer-links li,
+.farmpro-footer-contact div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.farmpro-footer-links li > span {
+  color: #f57e08;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: .8;
+}
+.farmpro-footer-contact {
+  font-style: normal;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.farmpro-footer-contact div {
+  align-items: flex-start;
+}
+.farmpro-footer-contact svg {
+  flex: none;
+  color: #f57e08;
+}
+.farmpro-footer-links a:hover,
+.farmpro-footer-contact a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.farmpro-footer-subscribe {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 43px;
+  margin-top: 16px;
+  padding-left: 10px;
+  border: 1px solid #488342;
+  border-radius: 25px;
+  background: #fff;
+}
+.farmpro-footer-subscribe svg {
+  flex: 0 0 18px;
+  color: #34753c;
+}
+.farmpro-footer-subscribe:focus-within {
+  box-shadow: 0 0 0 2px #4883424d;
+}
+.farmpro-footer-subscribe input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+.farmpro-footer-subscribe button {
+  display: grid;
+  flex: 0 0 41px;
+  align-self: stretch;
+  place-items: center;
+  border-radius: 25px;
+  background: #ff8d0a;
+  color: #102d1b;
+  cursor: pointer;
+  font-size: 22px;
+}
+.farmpro-footer-subscribe button:hover {
+  background: #ffac46;
+}
+.farmpro-footer-notice {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.farmpro-footer-field {
+  position: relative;
+  overflow: hidden;
+  height: clamp(42px, 5vw, 76px);
+  background:
+    linear-gradient(to bottom, #f8f9f4 0%, #f8f9f400 48%),
+    url("/images/optimized/farmpro-hero.721b863e5eb9.webp") center 69% / cover no-repeat;
+}
+.farmpro-footer-field::before,
+.farmpro-footer-field::after,
+.farmpro-footer-field > div::before,
+.farmpro-footer-field > div::after {
+  position: absolute;
+  width: 40%;
+  height: 75%;
+  background: #ff9411;
+  content: "";
+}
+.farmpro-footer-field::before,
+.farmpro-footer-field > div::before {
+  bottom: -42%;
+  left: -5%;
+  border-radius: 28% 100% 0 0;
+  transform: rotate(5deg);
+}
+.farmpro-footer-field::after,
+.farmpro-footer-field > div::after {
+  right: -8%;
+  bottom: -30%;
+  border-radius: 100% 30% 0 0;
+  transform: rotate(-8deg);
+}
+.farmpro-footer-field > div::before,
+.farmpro-footer-field > div::after {
+  z-index: 1;
+  background: linear-gradient(105deg, #226135, #49842f);
+}
+.farmpro-footer-field > div::before {
+  bottom: -54%;
+}
+.farmpro-footer-field > div::after {
+  bottom: -46%;
+}
+
+.farmpro-footer-legal {
+  color: #fff;
+  background: #083824;
+}
+.farmpro-footer-legal-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  width: min(1510px, calc(100% - 80px));
+  margin-inline: auto;
+  padding-block: 12px;
+}
+.farmpro-footer-legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+}
+.farmpro-footer-legal li + li {
+  padding-left: 15px;
+  border-left: 1px solid #a3bea9;
+}
+
+@media (max-width: 1050px) {
+  .farmpro-footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+  .farmpro-footer-columns > :nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+@media (max-width: 660px) {
+  .farmpro-footer-columns,
+  .farmpro-footer-legal-inner {
+    width: calc(100% - 32px);
+  }
+  .farmpro-footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .farmpro-footer-logo {
+    width: min(100%, 250px);
+  }
+}
+@media (max-width: 420px) {
+  .farmpro-footer-columns {
+    grid-template-columns: 1fr;
+  }
+  .farmpro-footer-columns > .farmpro-footer-column {
+    padding-inline: 0;
+    border: 0;
+  }
+}
