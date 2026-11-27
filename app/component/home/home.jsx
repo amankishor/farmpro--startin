@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { Icon } from "./icons";
 import { imageAssets } from "./imageAssets";
 import HomeStyles from "./HomeStyles";
@@ -34,28 +33,7 @@ const heroSlides = [
   })),
 ];
 
-function HomeLink({ children, href, onClick, icon, variant = "orange" }) {
-  const className = `fph-button fph-button-${variant}`;
-  const content = (
-    <>
-      {icon && <Icon name={icon} size={21} />}
-      {children}
-      <span aria-hidden="true">→</span>
-    </>
-  );
-
-  return href ? (
-    <Link className={className} href={href} prefetch={false}>
-      {content}
-    </Link>
-  ) : (
-    <button className={className} type="button" onClick={onClick}>
-      {content}
-    </button>
-  );
-}
-
-export default function HomePage({ onEnquire, videoSrc } = {}) {
+export default function HomePage({ videoSrc } = {}) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [focused, setFocused] = useState(false);
   const slide = heroSlides[activeSlide];
@@ -120,12 +98,6 @@ export default function HomePage({ onEnquire, videoSrc } = {}) {
                 <p className="fph-hero-lead">{slide.description}</p>
               )}
             </div>
-          </div>
-          <div className="fph-button-row">
-            <HomeLink href="/solutions" icon="sprout">Explore Our Solutions</HomeLink>
-            <HomeLink onClick={onEnquire} icon="handshake" variant="outline">
-              Partner With Us
-            </HomeLink>
           </div>
           <div className="fph-slider-controls">
             <div className="fph-slider-dots">

@@ -1,9 +1,19 @@
 "use client";
 
-import { useState } from "react";
 import { Icon } from "../home/icons";
 import { contactEmail, officeAddress, officeMapUrl } from "../../contact-details";
 import "./contact.css";
+
+function gmailComposeUrl(subject = "", body = "") {
+  const params = new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: contactEmail,
+    su: subject,
+    body,
+  });
+  return `https://mail.google.com/mail/?${params}`;
+}
 
 const contactDetails = [
   {
@@ -13,7 +23,7 @@ const contactDetails = [
     href: officeMapUrl,
     external: true,
   },
-  { icon: "mail", label: "Email Us", value: contactEmail, href: `mailto:${contactEmail}` },
+  { icon: "mail", label: "Email Us", value: contactEmail, href: gmailComposeUrl(), external: true },
   { icon: "phone", label: "Call Us", value: "+91 9696171705", href: "tel:+919696171705" },
 ];
 
@@ -30,8 +40,6 @@ function Field({ children, icon, label, required }) {
 }
 
 export default function Contact() {
-  const [draftUrl, setDraftUrl] = useState("");
-
   function submit(event) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
@@ -42,12 +50,10 @@ export default function Contact() {
     const lines = [`Full Name: ${name}`, `Email Address: ${email}`];
     if (phone) lines.push(`Phone Number: ${phone}`);
     lines.push("", "Message:", message);
-    const subject = encodeURIComponent("FarmPro Website Enquiry");
-    const body = encodeURIComponent(lines.join("\r\n"));
-    const url = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
-
-    setDraftUrl(url);
-    window.location.href = url;
+    const subject = "FarmPro Website Enquiry";
+    const body = lines.join("\r\n");
+    const gmailUrl = gmailComposeUrl(subject, body);
+    window.open(gmailUrl, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -57,7 +63,6 @@ export default function Contact() {
         <div className="farmpro-contact-wrap farmpro-contact-hero-inner">
           <p className="farmpro-contact-eyebrow">Contact Us</p>
           <h1 id="farmpro-contact-title">Get in Touch with <strong>FarmPro</strong></h1>
-          <p>Have a question, business enquiry or partnership proposal?<br />We’re here to help.</p>
         </div>
       </section>
 
@@ -103,7 +108,7 @@ export default function Contact() {
               <span><Icon name="mail" size={27} /></span>
               <div>
                 <h2>Send Us a Message</h2>
-                <p>Fill out the form to open an email draft with your details.</p>
+                <p>Fill out the form to open a Gmail draft with your details.</p>
               </div>
             </div>
             <form className="farmpro-contact-form" onSubmit={submit}>
@@ -125,12 +130,6 @@ export default function Contact() {
                 <span><Icon name="send" size={19} /> Send Enquiry</span>
                 <span aria-hidden="true">→</span>
               </button>
-              {draftUrl && (
-                <div className="farmpro-contact-feedback">
-                  <p role="status">Review your draft in your email app and select Send.</p>
-                  <a href={draftUrl}>Open the email draft again</a>
-                </div>
-              )}
             </form>
           </div>
         </div>

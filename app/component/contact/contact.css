@@ -26,7 +26,7 @@
   background: url("/images/optimized/farmpro-hero.721b863e5eb9.webp") center 51% / cover no-repeat;
 }
 .farmpro-contact-hero-inner {
-  padding-block: clamp(21px, 3vw, 43px);
+  padding-block: clamp(21px, 3cqw, 43px);
 }
 .farmpro-contact-eyebrow {
   display: flex;
@@ -50,7 +50,7 @@
 }
 .farmpro-contact-hero h1 {
   max-width: 14ch;
-  font-size: clamp(34px, 4.2vw, 61px);
+  font-size: clamp(34px, 4.2cqw, 61px);
   font-weight: 800;
   line-height: .98;
   letter-spacing: -.045em;
@@ -62,7 +62,7 @@
 .farmpro-contact-hero-inner > p:last-child {
   max-width: 40ch;
   margin-top: 12px;
-  font-size: clamp(13px, 1.2vw, 17px);
+  font-size: clamp(13px, 1.2cqw, 17px);
   line-height: 1.4;
 }
 .farmpro-contact-main {
@@ -78,7 +78,7 @@
   z-index: -1;
   pointer-events: none;
   inset: auto auto -8px 0;
-  width: clamp(150px, 18vw, 275px);
+  width: clamp(150px, 18cqw, 275px);
   aspect-ratio: 1;
   background: url("/images/optimized/farmpro-photo-atlas.97da158eb748.webp") no-repeat 99.6% 34.05% / 410% 420%;
   mask-image: radial-gradient(ellipse at bottom left, #000 17%, #000d 42%, transparent 73%);
@@ -87,23 +87,23 @@
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.32fr);
   align-items: center;
-  gap: clamp(22px, 4vw, 60px);
+  gap: clamp(22px, 4cqw, 60px);
   padding-block: 26px 32px;
 }
 .farmpro-contact-intro {
-  padding-left: min(3.6vw, 55px);
+  padding-left: min(3.6cqw, 55px);
 }
 .farmpro-contact-intro h2 {
   margin-bottom: 12px;
   color: var(--contact-green);
-  font-size: clamp(24px, 2.9vw, 41px);
+  font-size: clamp(24px, 2.9cqw, 41px);
   font-weight: 800;
   letter-spacing: -.042em;
   line-height: 1.02;
 }
 .farmpro-contact-intro > p:not(.farmpro-contact-eyebrow) {
   max-width: 44ch;
-  font-size: clamp(14px, 1.13vw, 16px);
+  font-size: clamp(14px, 1.13cqw, 16px);
   line-height: 1.44;
 }
 .farmpro-contact-details {
@@ -168,7 +168,7 @@ a.farmpro-contact-detail:hover {
 
 .farmpro-contact-card {
   min-width: 0;
-  padding: clamp(14px, 2.1vw, 27px);
+  padding: clamp(14px, 2.1cqw, 27px);
   border: 1px solid #ebeee7;
   border-radius: 22px;
   background: #fff;
@@ -185,7 +185,7 @@ a.farmpro-contact-detail:hover {
   background: #ffecd7;
 }
 .farmpro-contact-card-head h2 {
-  font-size: clamp(21px, 2.15vw, 31px);
+  font-size: clamp(21px, 2.15cqw, 31px);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -.035em;
@@ -277,20 +277,7 @@ a.farmpro-contact-detail:hover {
 .farmpro-contact-submit:hover {
   background: #ff9d33;
 }
-.farmpro-contact-feedback {
-  padding: 8px 10px;
-  border-radius: 7px;
-  background: #f4f6ea;
-  font-size: 13px;
-  line-height: 1.4;
-}
 
-.farmpro-contact-feedback a {
-  display: inline-block;
-  margin-top: 4px;
-  color: #145730;
-  text-decoration: underline;
-}
 @media (max-width: 800px) {
   .farmpro-contact-wrap { width: calc(100% - 40px); }
   .farmpro-contact-intro { padding-left: 0; }

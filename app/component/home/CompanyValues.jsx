@@ -11,9 +11,9 @@ export const companyValues = [
 
 export default function CompanyPhilosophy() {
   return (
-    <section className="home-philosophy" aria-labelledby="home-philosophy-title">
+    <section id="our-philosophy" className="home-philosophy" aria-labelledby="home-philosophy-title">
       <style>{`
-        .home-philosophy {
+        .home-philosophy { scroll-margin-top: 105px;
           position: relative;
           z-index: 1;
           width: 100%;
@@ -38,7 +38,7 @@ export default function CompanyPhilosophy() {
         .home-philosophy-row {
           display: flex;
           flex: none;
-          min-width: 100vw;
+          min-width: 100cqw;
           justify-content: space-between;
           gap: 12px;
           margin: 0;
@@ -51,7 +51,7 @@ export default function CompanyPhilosophy() {
           align-content: start;
           align-items: center;
           gap: 8px 10px;
-          width: clamp(230px, 23vw, 290px);
+          width: clamp(230px, 23cqw, 290px);
           padding: 13px 15px;
           border: 1px solid #d7e6d6;
           border-radius: 12px;
@@ -69,7 +69,7 @@ export default function CompanyPhilosophy() {
         .home-philosophy-card h3 { font-size: 16px; font-weight: 750; line-height: 1.2; }
         .home-philosophy-card p { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; }
         @media (max-width: 700px) {
-          .home-philosophy { margin-top: -30px; }
+          .home-philosophy { scroll-margin-top: 105px; margin-top: -30px; }
         }
         @media (prefers-reduced-motion: reduce) {
           .home-philosophy-window { overflow-x: auto; }

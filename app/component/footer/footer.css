@@ -1,7 +1,7 @@
 .farmpro-footer {
   color: #104529;
   background: #f9faf5;
-  font-size: clamp(13px, 1vw, 15px);
+  font-size: clamp(13px, 1cqw, 15px);
 }
 
 .farmpro-footer-body {
@@ -46,7 +46,7 @@
   grid-template-columns: 1.25fr .72fr 1.1fr 1fr;
   width: min(1510px, calc(100% - 80px));
   margin-inline: auto;
-  padding: clamp(30px, 3.6vw, 53px) 0 16px;
+  padding: clamp(30px, 3.6cqw, 53px) 0 16px;
 }
 
 .farmpro-footer-columns > * {
@@ -54,7 +54,7 @@
 }
 
 .farmpro-footer-brand {
-  padding-right: clamp(16px, 2.4vw, 36px);
+  padding-right: clamp(16px, 2.4cqw, 36px);
 }
 .farmpro-footer-logo {
   display: block;
@@ -67,26 +67,9 @@
   line-height: 1.55;
   max-width: 33ch;
 }
-.farmpro-footer-socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 12px;
-}
-.farmpro-footer-socials li {
-  display: grid;
-  place-items: center;
-  width: 29px;
-  aspect-ratio: 1;
-  border-radius: 8px;
-  background: #195b33;
-  color: #fff;
-  font-size: 18px;
-  font-weight: 750;
-}
 
 .farmpro-footer-column {
-  padding-inline: clamp(14px, 2vw, 30px);
+  padding-inline: clamp(14px, 2cqw, 30px);
   border-left: 1px solid #d8e1d3;
 }
 .farmpro-footer-column:last-child {
@@ -94,7 +77,7 @@
 }
 .farmpro-footer-column h2 {
   margin: 0 0 12px;
-  font-size: clamp(17px, 1.48vw, 23px);
+  font-size: clamp(17px, 1.48cqw, 23px);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -.04em;
@@ -183,15 +166,11 @@
 .farmpro-footer-subscribe button:hover {
   background: #ffac46;
 }
-.farmpro-footer-notice {
-  margin-top: 8px;
-  font-size: 13px;
-}
 
 .farmpro-footer-field {
   position: relative;
   overflow: hidden;
-  height: clamp(42px, 5vw, 76px);
+  height: clamp(42px, 5cqw, 76px);
   background:
     linear-gradient(to bottom, #f8f9f4 0%, #f8f9f400 48%),
     url("/images/optimized/farmpro-hero.721b863e5eb9.webp") center 69% / cover no-repeat;

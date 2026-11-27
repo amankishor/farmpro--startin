@@ -2,19 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { contactEmail, officeAddress, officeMapUrl } from "../../contact-details";
 import { Icon } from "../home/icons";
 import "./footer.css";
 
-const quickLinks = ["Home", "About Us", "Innovation", "Sustainability", "Contact Us"];
-
-const socialMarks = [
-  ["LinkedIn", "in"],
-  ["X", "𝕏"],
-  ["YouTube", "▶"],
-  ["Facebook", "f"],
-  ["Instagram", "◎"],
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "About FarmPro", href: "/about" },
+  { label: "Management", href: "/management" },
+  { label: "Our Philosophy", href: "/#our-philosophy" },
+  { label: "Let’s Connect", href: "/contact" },
 ];
 
 function ContactIcon({ kind }) {
@@ -32,8 +29,6 @@ function ContactIcon({ kind }) {
 }
 
 export default function Footer() {
-  const [notice, setNotice] = useState("");
-
   return (
     <footer className="farmpro-footer" aria-label="FarmPro footer">
       <div className="farmpro-footer-body">
@@ -44,29 +39,24 @@ export default function Footer() {
             </Link>
             <p>
               Connecting global agrochemical capabilities with India’s immense growth potential.
-              Building a sustainable and prosperous future for farmers, together.
+              Building a sustainable and prosperous future for farmers together.
             </p>
-            <ul className="farmpro-footer-socials" aria-label="Social platforms">
-              {socialMarks.map(([name, mark]) => (
-                <li key={name}><span className="sr-only">{name}</span><span aria-hidden="true">{mark}</span></li>
-              ))}
-            </ul>
           </div>
 
           <nav className="farmpro-footer-column" aria-label="Footer quick links">
             <h2>Quick Links</h2>
             <ul className="farmpro-footer-links">
-              {quickLinks.map((label) => (
+              {quickLinks.map(({ label, href }) => (
                 <li key={label}>
                   <span aria-hidden="true">›</span>
-                  <Link href={label === "Contact Us" ? "/#contact" : "/"} prefetch={false}>{label}</Link>
+                  <Link href={href} prefetch={false}>{label}</Link>
                 </li>
               ))}
             </ul>
           </nav>
 
           <div id="contact" className="farmpro-footer-column">
-            <h2>Contact Us</h2>
+            <h2>Let&rsquo;s Connect</h2>
             <address className="farmpro-footer-contact">
               <div><ContactIcon kind="pin" /><a href={officeMapUrl} target="_blank" rel="noopener noreferrer">{officeAddress}</a></div>
               <div><ContactIcon kind="mail" /><a href={`mailto:${contactEmail}`}>{contactEmail}</a></div>
@@ -83,15 +73,17 @@ export default function Footer() {
               autoComplete="off"
               onSubmit={(event) => {
                 event.preventDefault();
-                setNotice("Email updates are unavailable in this preview.");
+                const address = new FormData(event.currentTarget).get("farmpro_updates_address");
+                const subject = encodeURIComponent("FarmPro email updates");
+                const body = encodeURIComponent(`I would like to receive FarmPro updates at ${address}.`);
+                window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
               }}
             >
               <ContactIcon kind="mail" />
               <label className="sr-only" htmlFor="footer-email">Your email address</label>
               <input id="footer-email" name="farmpro_updates_address" type="email" autoComplete="off" placeholder="Your email address" required />
-              <button type="submit" aria-label="Subscribe to updates">→</button>
+              <button type="submit" aria-label="Open email to request updates">→</button>
             </form>
-            {notice && <p role="status" className="farmpro-footer-notice">{notice}</p>}
           </div>
         </div>
         <div className="farmpro-footer-field" aria-hidden="true"><div /></div>

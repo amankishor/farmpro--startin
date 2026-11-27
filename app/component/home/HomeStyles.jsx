@@ -89,7 +89,7 @@ export default function HomeStyles() {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 34px clamp(26px, 4.4vw, 68px) 44px clamp(26px, 4.2vw, 66px);
+  padding: 34px clamp(26px, 4.4cqw, 68px) 44px clamp(26px, 4.2cqw, 66px);
 }
 .fph-hero-copy {
   animation: fph-hero-in .25s ease-out both;
@@ -116,7 +116,7 @@ export default function HomeStyles() {
   background: #d6e68977;
 }
 .fp-site .fph h1 {
-  font-size: clamp(42px, 5vw, 68px);
+  font-size: clamp(42px, 5cqw, 68px);
   font-weight: 750;
   letter-spacing: -.045em;
   line-height: 1.05;
@@ -162,19 +162,19 @@ export default function HomeStyles() {
 .fph-philosophy-point-copy h2 {
   margin-bottom: 4px;
   color: #d5ef9e;
-  font-size: clamp(18px, 2vw, 26px);
+  font-size: clamp(18px, 2cqw, 26px);
   font-weight: 800;
   line-height: 1.16;
 }
 .fph-philosophy-point-copy p {
   color: #fff;
-  font-size: clamp(13px, 1.24vw, 16px);
+  font-size: clamp(13px, 1.24cqw, 16px);
   line-height: 1.45;
 }
 .fph-hero-lead {
   max-width: 64ch;
   margin-top: 16px;
-  font-size: clamp(15px, 1.35vw, 18px);
+  font-size: clamp(15px, 1.35cqw, 18px);
   line-height: 1.55;
 }
 .fph-hero-panel .fph-button-row { gap: 16px; }
@@ -248,7 +248,7 @@ export default function HomeStyles() {
 @media (max-width: 700px) {
   .fph-hero { grid-template-columns: 1fr; }
   .fph-hero-media {
-    min-height: clamp(160px, 42vw, 245px);
+    min-height: clamp(160px, 42cqw, 245px);
     border-right: 0;
     border-bottom: 4px solid #a8d865;
     border-radius: 0 0 20% 0 / 0 0 16% 0;

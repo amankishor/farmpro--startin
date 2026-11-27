@@ -1,151 +1,119 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { companyValues } from "../home/CompanyValues";
+import Image from "next/image";
 import { Icon } from "../home/icons";
 import { imageAssets } from "../home/imageAssets";
 import "./about.css";
 
-const companyHighlights = [
-  ["shield", "Crop Protection Solutions"],
-  ["flask", "Innovation & R&D"],
-  ["handshake", "Trusted Partnerships"],
-  ["chart", "Sustainable Growth"],
+const highlights = [
+  ["people", "25+ Years", "Leadership experience"],
+  ["flask", "R&D", "Driven innovation"],
+  ["gear", "Manufacturing", "Industry expertise"],
+  ["handshake", "Global Network", "Long-term partnerships"],
 ];
 
+const capabilities = [
+  ["flask", "Molecule Development"],
+  ["gear", "Strategic Manufacturing"],
+  ["handshake", "Global Partnerships"],
+  ["sprout", "Market Access"],
+];
+
+const seedling = "/images/optimized/farmpro-about-seedling.webp";
+
 export default function About() {
-  const page = useRef(null);
+  const about = useRef(null);
 
   useEffect(() => {
     const motion = gsap.matchMedia();
-    motion.add("(prefers-reduced-motion: no-preference)", () => {
-      const tweens = new Map();
-      const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          tweens.get(entry.target)?.play();
-          observer.unobserve(entry.target);
-        }
-      }, { threshold: 0.12 });
-
-      for (const section of page.current.querySelectorAll("[data-about-animate]")) {
-        const tween = gsap.from(section.querySelectorAll("[data-about-reveal]"), {
-          opacity: 0,
-          y: 18,
-          duration: 0.52,
-          stagger: 0.12,
-          ease: "power2.out",
+    motion.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+      const cleanups = [];
+      for (const target of about.current.querySelectorAll("[data-card-hover]")) {
+        const animation = gsap.to(target, {
           paused: true,
-          clearProps: "opacity,transform",
+          y: -4,
+          boxShadow: "0 12px 24px rgba(16, 73, 25, 0.22)",
+          duration: 0.28,
+          ease: "power2.out",
         });
-        tweens.set(section, tween);
-        observer.observe(section);
+        const enter = () => animation.play();
+        const leave = () => animation.reverse();
+        target.addEventListener("pointerenter", enter);
+        target.addEventListener("pointerleave", leave);
+        cleanups.push(() => {
+          target.removeEventListener("pointerenter", enter);
+          target.removeEventListener("pointerleave", leave);
+        });
       }
-
-      return () => observer.disconnect();
+      return () => cleanups.forEach((cleanup) => cleanup());
     });
-
     return () => motion.revert();
   }, []);
-
   return (
-    <main id="main-content" className="farmpro-about" ref={page}>
-      <section className="farmpro-about-hero" aria-labelledby="farmpro-about-title" data-about-animate>
-        <div className="farmpro-about-intro" data-about-reveal>
-          <p className="farmpro-about-label">About Us</p>
-          <h1 id="farmpro-about-title">Who We <strong>Are</strong></h1>
-          <p className="farmpro-about-lead">
-            <strong>FarmPro Agritech Private Limited</strong> is a forward-looking agrochemical
-            company delivering innovative, high-quality, responsible crop protection solutions
-            for productive and sustainable agriculture.
-          </p>
-          <ul className="farmpro-about-highlights">
-            {companyHighlights.map(([icon, label]) => (
-              <li key={label}>
-                <span><Icon name={icon} size={24} /></span>
-                <strong>{label}</strong>
-              </li>
-            ))}
-          </ul>
-          <Link href="#our-philosophy" className="farmpro-about-button">
-            Our Philosophy <span aria-hidden="true">→</span>
-          </Link>
+    <main id="main-content" className="farmpro-about" ref={about}>
+      <section className="farmpro-about-hero" aria-labelledby="farmpro-about-title">
+        <div className="farmpro-about-intro">
+          <h1 id="farmpro-about-title">Who We <em>Are</em></h1>
+          <h2>Connecting Global Agrochemical Partners with India</h2>
+          <p>FarmPro is an India-based agrochemical company. We help partners identify promising molecules, develop products and access manufacturing and sourcing opportunities in India.</p>
         </div>
         <div className="farmpro-about-field">
-          <Image
-            src={imageAssets.hero}
-            alt="Green crop rows at sunset"
-            fill
-            priority
-            sizes="(max-width: 720px) 100vw, 54vw"
-          />
+          <Image src="/images/optimized/farmpro-about-sunrise.webp" alt="Sunrise over green crop rows and tree-covered hills framed by leaves" fill priority sizes="(max-width: 760px) 100vw, min(58vw, 775px)" />
         </div>
       </section>
 
-      <section id="our-story" className="farmpro-about-story" data-about-animate>
-        <div className="farmpro-about-story-photo" role="img" aria-label="A farmer and agricultural adviser working together in a field" />
-        <div className="farmpro-about-story-copy" data-about-reveal>
-          <p className="farmpro-about-label">Our Company Story</p>
-          <h2>Built on Partnerships.<br />Driven by a <em>Purpose.</em></h2>
-          <p>We bring together global agrochemical expertise and Indian manufacturing capabilities to support long-term business growth and better outcomes for Indian farmers.</p>
-          <p id="our-philosophy">We build businesses through partnerships, not just transactions. That means sharing knowledge, identifying opportunities together and taking an active interest in our partners’ success.</p>
+      <section id="our-story" className="farmpro-about-wrap farmpro-about-story" aria-labelledby="farmpro-story-title">
+        <div className="farmpro-about-story-photo">
+          <Image src="/images/optimized/farmpro-about-story.webp" alt="Farmer and agricultural adviser reviewing information in a crop field" fill sizes="(max-width: 760px) 100vw, 35vw" />
         </div>
-      </section>
-
-      <section className="farmpro-about-direction" aria-labelledby="farmpro-about-direction-title" data-about-animate>
-        <div className="farmpro-about-wrap">
-          <header className="farmpro-about-direction-heading" data-about-reveal>
-            <div className="farmpro-about-direction-brand">
-              <Image src="/farmpro-logo.webp" alt="FarmPro" width={180} height={59} />
-            </div>
-            <h2 id="farmpro-about-direction-title">Vision &amp; Mission</h2>
-          </header>
-          <div className="farmpro-about-direction-grid">
-            <article data-about-reveal>
-              <div className="farmpro-about-direction-card-head">
-                <span><Icon name="summit" size={47} /></span>
-                <h3>Our Vision</h3>
-              </div>
-              <p>To become India’s most trusted and respected agrochemical enterprise, bringing together global capabilities and excellence in Indian manufacturing to unlock growth opportunities and create sustainable long-term value for businesses and partners, while ultimately benefiting farmers.</p>
-            </article>
-            <article data-about-reveal>
-              <div className="farmpro-about-direction-card-head">
-                <span><Icon name="target" size={47} /></span>
-                <h3>Our Mission</h3>
-              </div>
-              <p>To connect global agrochemical expertise with India’s growth through market access, trusted partnerships and research and innovation in off-patent products, creating long-term value for businesses while helping Indian farmers access high-quality products at competitive prices.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="core-values" className="farmpro-about-values">
-        <div className="farmpro-about-wrap">
-          <p className="farmpro-about-label">Our Core Values</p>
-          <h2>The Principles That <em>Guide Us.</em></h2>
-          <div className="farmpro-about-value-grid">
-            {companyValues.map(([icon, title, description]) => (
-              <article key={title}>
-                <span><Icon name={icon} size={24} /></span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
+        <div id="management">
+          <h2 id="farmpro-story-title">A Trusted Partner in <em>Agrochemical Innovation</em></h2>
+          <p>Backed by <strong>over 25 years of leadership experience</strong> in the agrochemical industry, we bring expertise, spanning market development, manufacturing, research and development, regulatory affairs and long-term global partnerships.</p>
+          <ul className="farmpro-about-highlights">
+            {highlights.map(([icon, title, description]) => (
+              <li key={title}><Icon name={icon} size={31} /><strong>{title}</strong><span>{description}</span></li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="farmpro-about-partnership">
-        <div className="farmpro-about-wrap">
-          <div>
-            <p className="farmpro-about-label">Partnerships</p>
-            <h2>Your Window to <em>India.</em></h2>
-            <p>Explore India’s agrochemical market, manufacturing capabilities and business networks with FarmPro.</p>
-          </div>
-          <Link href="/contact" className="farmpro-about-button">Discuss a Partnership <span aria-hidden="true">→</span></Link>
+      <section id="what-we-do" className="farmpro-about-wrap farmpro-about-capabilities" aria-labelledby="farmpro-capabilities-title">
+        <div>
+          <p className="farmpro-about-label">Our Capabilities</p>
+          <h2 id="farmpro-capabilities-title">What we <em>do</em></h2>
+          <p>Our experience and industry understanding enable us to identify emerging opportunities, develop differentiated products and connect the right molecules with markets where they can create the greatest value for our partners.</p>
+          <p className="farmpro-about-focus-copy">Our primary focus is to identify, develop and deliver quality, differentiated agrochemical molecules at competitive prices through global partnerships, strategic sourcing and manufacturing facilities in India.</p>
+          <ul className="farmpro-about-highlights">
+            {capabilities.map(([icon, title]) => (
+              <li key={title}><Icon name={icon} size={36} /><strong>{title}</strong></li>
+            ))}
+          </ul>
+        </div>
+        <div className="farmpro-about-collage" aria-hidden="true">
+          <div><Image src={seedling} alt="" fill sizes="(max-width: 760px) 45vw, 24vw" /></div>
+          <div><Image src="/images/optimized/farmpro-about-lab.webp" alt="" fill sizes="(max-width: 760px) 45vw, 24vw" /></div>
+          <div><Image src={imageAssets.hero} alt="" fill sizes="(max-width: 760px) 45vw, 24vw" /></div>
+        </div>
+      </section>
+
+      <div className="farmpro-about-wrap farmpro-about-direction">
+        <section className="farmpro-about-mission" data-card-hover aria-labelledby="farmpro-mission-title" style={{ backgroundImage: `linear-gradient(90deg, #123b20 20%, #123b20e8 55%, #123b2000), url(${seedling})` }}>
+          <h2 id="farmpro-mission-title"><Icon name="target" size={31} /> Our <em>Mission</em></h2>
+          <p>To identify, develop and deliver quality, differentiated agrochemical molecules at competitive prices through global partnerships, strategic sourcing and advanced manufacturing.</p>
+        </section>
+        <section className="farmpro-about-vision" data-card-hover aria-labelledby="farmpro-vision-title" style={{ backgroundImage: `linear-gradient(90deg, #fcf5e5 25%, #fcf5e5db 62%, #fcf5e500), url(${imageAssets.hero})` }}>
+          <h2 id="farmpro-vision-title"><Icon name="eye" size={31} /> Our <em>Vision</em></h2>
+          <p>To be a trusted global agrochemical partner, connecting innovative solutions with India and emerging markets to support productive and sustainable agriculture.</p>
+        </section>
+      </div>
+
+      <section className="farmpro-about-wrap farmpro-about-commitment" data-card-hover aria-labelledby="farmpro-commitment-title">
+        <div className="farmpro-about-commitment-photo"><Image src={seedling} alt="" fill sizes="(max-width: 760px) 100vw, 35vw" /></div>
+        <div className="farmpro-about-commitment-copy">
+          <h2 id="farmpro-commitment-title"><Icon name="sprout" size={33} /> Our <em>Commitment</em></h2>
+          <p>We promote responsible and sustainable agriculture through innovative, safe and effective agrochemical solutions that support crop productivity, crop health and long-term environmental balance.</p>
         </div>
       </section>
     </main>
