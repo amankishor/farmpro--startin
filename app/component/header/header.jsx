@@ -52,7 +52,7 @@ export default function Header() {
       `}</style>
       <div className="farmpro-header-inner">
         <Link className="farmpro-header-brand" href="/" prefetch={false} aria-label="FarmPro home">
-          <Image src="/farmpro-header-footer-logo-transparent.png" alt="FarmPro – Rooted in Trust" width={260} height={89} />
+          <Image src="/farmpro-brand-logo.webp" alt="FarmPro – Rooted in Trust" width={260} height={89} />
         </Link>
         <div className="farmpro-desktop-group">
           <nav className="farmpro-header-nav" aria-label="Main navigation">

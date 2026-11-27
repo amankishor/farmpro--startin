@@ -35,7 +35,7 @@ export default function Footer() {
         <div className="farmpro-footer-columns">
           <div className="farmpro-footer-brand">
             <Link href="/" aria-label="FarmPro home" prefetch={false}>
-              <Image src="/farmpro-header-footer-logo-transparent.png" alt="FarmPro — Rooted in Trust" width={2138} height={736} sizes="(max-width: 620px) 250px, 280px" className="farmpro-footer-logo" />
+              <Image src="/farmpro-brand-logo.webp" alt="FarmPro — Rooted in Trust" width={1000} height={344} sizes="(max-width: 620px) 250px, 280px" className="farmpro-footer-logo" />
             </Link>
             <p>
               Connecting global agrochemical capabilities with India’s immense growth potential.
