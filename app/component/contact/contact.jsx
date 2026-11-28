@@ -1,7 +1,7 @@
 "use client";
 
 import { Icon } from "../home/icons";
-import { contactEmail, officeAddress, officeMapUrl } from "../../contact-details";
+import { contactEmail, contactPhone, contactPhoneHref, officeAddress, officeMapUrl } from "../../contact-details";
 import "./contact.css";
 
 function gmailComposeUrl(subject = "", body = "") {
@@ -24,7 +24,7 @@ const contactDetails = [
     external: true,
   },
   { icon: "mail", label: "Email Us", value: contactEmail, href: gmailComposeUrl(), external: true },
-  { icon: "phone", label: "Call Us", value: "+91 9696171705", href: "tel:+919696171705" },
+  { icon: "phone", label: "Call Us", value: contactPhone, href: contactPhoneHref },
 ];
 
 function Field({ children, icon, label, required }) {

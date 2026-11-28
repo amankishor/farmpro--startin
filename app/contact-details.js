@@ -4,3 +4,6 @@ export const officeAddress =
 export const officeMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(officeAddress)}`;
 
 export const contactEmail = "contact@farmproagri.com";
+
+export const contactPhone = "+91 11 49 54 00 55";
+export const contactPhoneHref = `tel:${contactPhone.replaceAll(" ", "")}`;

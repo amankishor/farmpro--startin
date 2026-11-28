@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Icon } from "./icons";
 import { imageAssets } from "./imageAssets";
 import HomeStyles from "./HomeStyles";
-import CompanyPhilosophy, { companyValues } from "./CompanyValues";
+import CompanyPhilosophy from "./CompanyValues";
 
 const heroSlides = [
   {
@@ -19,18 +18,6 @@ const heroSlides = [
     description:
       "To connect global agrochemical expertise with India’s growth through market access, trusted partnerships and research and innovation in off-patent products, creating long-term value for businesses while helping Indian farmers access high-quality products at competitive prices.",
   },
-  {
-    name: "Philosophy",
-    duration: 5000,
-    description: "We build businesses through partnerships, not just transactions.",
-  },
-  ...companyValues.map(([icon, topic, description]) => ({
-    name: "Philosophy",
-    icon,
-    topic,
-    description,
-    duration: 5000,
-  })),
 ];
 
 export default function HomePage({ videoSrc } = {}) {
@@ -61,7 +48,7 @@ export default function HomePage({ videoSrc } = {}) {
       <section
         className="fph-hero"
         aria-roledescription="carousel"
-        aria-label="FarmPro vision, mission and philosophy"
+        aria-label="FarmPro vision and mission"
         onFocus={() => setFocused(true)}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
@@ -81,32 +68,19 @@ export default function HomePage({ videoSrc } = {}) {
         </div>
         <div className="fph-hero-panel">
           <div aria-live={focused ? "polite" : "off"}>
-            <div className="fph-hero-copy" key={slide.topic || slide.name}>
-              <p className="fph-hero-eyebrow">FarmPro Agritech Private Limited <span /></p>
+            <div className="fph-hero-copy" key={slide.name}>
               <h1><span>Our</span> <strong>{slide.name}</strong></h1>
-              {slide.topic ? (
-                <div className="fph-philosophy-point">
-                  <span className="fph-philosophy-icon">
-                    <Icon name={slide.icon} size={25} />
-                  </span>
-                  <div className="fph-philosophy-point-copy">
-                    <h2>{slide.topic}</h2>
-                    <p>{slide.description}</p>
-                  </div>
-                </div>
-              ) : (
-                <p className="fph-hero-lead">{slide.description}</p>
-              )}
+              <p className="fph-hero-lead">{slide.description}</p>
             </div>
           </div>
           <div className="fph-slider-controls">
             <div className="fph-slider-dots">
               {heroSlides.map((item, index) => (
                 <button
-                  key={item.topic || item.name}
+                  key={item.name}
                   type="button"
                   className={index === activeSlide ? "active" : ""}
-                  aria-label={`Show ${item.topic || `Our ${item.name}`}`}
+                  aria-label={`Show Our ${item.name}`}
                   aria-pressed={index === activeSlide}
                   onClick={() => setActiveSlide(index)}
                 />

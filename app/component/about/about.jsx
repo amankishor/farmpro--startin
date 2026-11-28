@@ -4,22 +4,11 @@ export default function About() {
   return (
     <main id="main-content" className="farmpro-about">
       <article className="farmpro-about-sheet" aria-labelledby="farmpro-about-title">
-        <header className="farmpro-about-heading">
-          <h1 id="farmpro-about-title">Company Overview</h1>
-          <p className="farmpro-about-tagline">Built on Trust. Driven by Innovation. Connected Globally.</p>
-          <p className="farmpro-about-gateway">Your Gateway to India&apos;s Agrochemical Market.</p>
-        </header>
-
+        <h1 id="farmpro-about-title">ABOUT FARMPRO</h1>
         <div id="our-story" className="farmpro-about-copy">
-          <p>FarmPro is an India-based agrochemical company with a global outlook and a strong commitment to introducing new molecules, developing innovative products and creating sustainable business opportunities across the agrochemical industry.</p>
-          <p>Backed by over 25 years of leadership experience in the agrochemical industry, we bring deep market understanding, manufacturing expertise, a strong focus on research and development (R&amp;D), regulatory and registration expertise and established long-term relationships across the global agrochemical value chain.</p>
+          <p><strong>FARMPRO</strong> is committed to building a globally connected agrochemical business, creating value through strategic partnerships and customer-centric solutions, with customer success at the heart of everything we do. <strong>At FarmPro, it&apos;s always CUSTOMER FIRST.</strong></p>
+          <p>Backed by over <strong>25 years of leadership experience</strong> in the agrochemical industry of our <strong>Founder &amp; Managing Director, Mr. Abhishek Aggarwal</strong>, we at FarmPro bring in-depth Indian agrochemical market intelligence, extensive technical and formulation manufacturing expertise with stringent compliance to EHS standards, science-driven research and development (R&amp;D) focused on product innovation and process optimization and well-established strategic partnerships across the global agrochemical value chain, <strong>creating sustainable and mutually beneficial business opportunities.</strong></p>
         </div>
-
-        <section id="what-we-do" className="farmpro-about-focus" aria-labelledby="farmpro-focus-title">
-          <h2 id="farmpro-focus-title">Our Focus</h2>
-          <p>Our experience and industry understanding enable us to identify emerging opportunities, develop differentiated products and connect the right molecules with the markets where they can create the greatest value for our partners.</p>
-          <p>Our primary focus is to identify, develop and deliver quality, differentiated agrochemical molecules at competitive prices to our customers, leveraging our global partnerships, strategic sourcing and state-of-the-art manufacturing facilities in India.</p>
-        </section>
       </article>
     </main>
   );

@@ -35,17 +35,17 @@
   box-shadow: 0 9px 24px #182b1e0d;
 }
 
-.farmpro-about-sheet :is(h1, h2) {
+.farmpro-about-sheet h1 {
   margin: 0 0 12px;
   color: var(--about-green);
   font-family: Poppins, "Open Sans", Arial, sans-serif;
-  font-size: clamp(1.55rem, 2.55cqw, 2.125rem);
+  font-size: clamp(1.85rem, 3.2cqw, 2.75rem);
   font-weight: 700;
   letter-spacing: -.025em;
   line-height: 1.18;
 }
 
-.farmpro-about-sheet :is(h1, h2)::after {
+.farmpro-about-sheet h1::after {
   display: block;
   width: 45px;
   height: 3px;
@@ -54,27 +54,7 @@
   content: "";
 }
 
-.farmpro-about-tagline {
-  margin: 0;
-  font-size: clamp(.95rem, 1.5cqw, 1.2rem);
-  font-weight: 750;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.farmpro-about-gateway {
-  margin: 5px 0 18px;
-  font-size: clamp(1rem, 1.5cqw, 1.2rem);
-  font-weight: 600;
-}
-
-.farmpro-about :is(.farmpro-about-copy, .farmpro-about-focus) p { margin: 0; }
-.farmpro-about :is(.farmpro-about-copy, .farmpro-about-focus) p + p { margin-top: 13px; }
-
-.farmpro-about-focus {
-  margin-top: clamp(18px, 2.3cqw, 29px);
-  padding-top: clamp(15px, 2cqw, 25px);
-  border-top: 1px solid #ccd3cf;
-}
-
-.farmpro-about :is(#our-story, #what-we-do) { scroll-margin-top: 100px; }
+.farmpro-about-copy { scroll-margin-top: 100px; }
+.farmpro-about-copy p { margin: 0; }
+.farmpro-about-copy p + p { margin-top: 15px; }
+.farmpro-about-copy strong { font-weight: 700; }

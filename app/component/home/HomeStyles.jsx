@@ -98,23 +98,6 @@ export default function HomeStyles() {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-.fph-hero-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 14px;
-  color: #d6f699;
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.fph-hero-eyebrow > span {
-  flex: 0 1 60px;
-  min-width: 14px;
-  height: 1px;
-  background: #d6e68977;
-}
 .fp-site .fph h1 {
   font-size: clamp(42px, 5cqw, 68px);
   font-weight: 750;
@@ -137,39 +120,6 @@ export default function HomeStyles() {
 .fph-hero h1 > strong {
   color: #ff8d0a;
   font-weight: inherit;
-}
-.fph-philosophy-point {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 58ch;
-  margin-top: 20px;
-}
-.fph-philosophy-icon {
-  display: grid;
-  flex: 0 0 44px;
-  place-items: center;
-  height: 44px;
-  border: 1px solid #9dcc3d;
-  border-radius: 11px;
-  color: #c8ee64;
-  background: #0b462d9c;
-}
-.fph-philosophy-point-copy {
-  padding-left: 13px;
-  border-left: 1px solid #a6ca6278;
-}
-.fph-philosophy-point-copy h2 {
-  margin-bottom: 4px;
-  color: #d5ef9e;
-  font-size: clamp(18px, 2cqw, 26px);
-  font-weight: 800;
-  line-height: 1.16;
-}
-.fph-philosophy-point-copy p {
-  color: #fff;
-  font-size: clamp(13px, 1.24cqw, 16px);
-  line-height: 1.45;
 }
 .fph-hero-lead {
   max-width: 64ch;

@@ -1,12 +1,11 @@
 import { Icon } from "./icons";
 
-export const companyValues = [
-  ["people", "Customer Centricity", "We listen closely and deliver dependable solutions that create lasting value for customers."],
-  ["flask", "Innovation & R&D", "We advance off-patent products through research, innovation and smarter technologies for agriculture."],
-  ["globe", "Your Window to India", "We connect global agrochemical companies with Indian markets, manufacturing capabilities and business networks."],
-  ["shield", "Rooted in Trust", "We build lasting relationships through transparency, accountability and consistently honouring our commitments."],
-  ["sprout", "Farmer First", "We help Indian farmers access reliable agrochemical products at competitive prices."],
-  ["handshake", "Growing Together, Ethically", "We grow with our partners, colleagues and communities through collaboration and responsible business practices."],
+const companyValues = [
+  ["globe", "WINDOW TO INDIA AGCHEM"],
+  ["people", "CUSTOMER FIRST"],
+  ["sprout", "FARMER CENTRIC"],
+  ["handshake", "GROWING TOGETHER ETHICALLY"],
+  ["flask", "INNOVATION AND R&D"],
 ];
 
 export default function CompanyPhilosophy() {
@@ -51,7 +50,8 @@ export default function CompanyPhilosophy() {
           align-content: start;
           align-items: center;
           gap: 8px 10px;
-          width: clamp(230px, 23cqw, 290px);
+          width: max-content;
+          min-width: clamp(230px, 23cqw, 290px);
           padding: 13px 15px;
           border: 1px solid #d7e6d6;
           border-radius: 12px;
@@ -66,8 +66,7 @@ export default function CompanyPhilosophy() {
           color: #135124;
           background: #eaf8e4;
         }
-        .home-philosophy-card h3 { font-size: 16px; font-weight: 750; line-height: 1.2; }
-        .home-philosophy-card p { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; }
+        .home-philosophy-card h3 { font-size: 16px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
         @media (max-width: 700px) {
           .home-philosophy { scroll-margin-top: 105px; margin-top: -30px; }
         }
@@ -83,11 +82,10 @@ export default function CompanyPhilosophy() {
         <div className="home-philosophy-track">
           {[false, true].map((duplicate) => (
             <ul className="home-philosophy-row" aria-hidden={duplicate || undefined} key={String(duplicate)}>
-              {companyValues.map(([icon, title, description]) => (
+              {companyValues.map(([icon, title]) => (
                 <li className="home-philosophy-card" key={title}>
                   <span><Icon name={icon} size={22} /></span>
                   <h3>{title}</h3>
-                  <p>{description}</p>
                 </li>
               ))}
             </ul>

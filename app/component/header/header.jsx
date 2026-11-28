@@ -5,13 +5,26 @@ import Link from "next/link";
 import { useId, useState } from "react";
 
 const navigation = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About FarmPro" },
   { href: "/management", label: "Management" },
   { href: "/contact", label: "Let’s Connect" },
 ];
 
 function LaunchNotice() {
-  return <p className="farmpro-launch">Website <strong>Under Development</strong></p>;
+  return (
+    <div className="farmpro-launch">
+      <Image
+        className="farmpro-company-wordmark"
+        src="/farmpro-company-wordmark.webp"
+        alt="FarmPro Agritech Private Limited"
+        width={1100}
+        height={47}
+        sizes="(max-width: 620px) 86vw, 365px"
+      />
+      <p>Website <strong>Under Development</strong></p>
+    </div>
+  );
 }
 
 export default function Header() {
@@ -25,16 +38,19 @@ export default function Header() {
         .farmpro-header-inner { width: min(1280px, calc(100% - 48px)); min-height: 80px; margin-inline: auto; display: flex; align-items: center; gap: 24px; }
         .farmpro-header-brand { flex: 0 0 auto; }
         .farmpro-header-brand img { display: block; width: 234px; height: 80px; object-fit: contain; }
-        .farmpro-desktop-group { display: flex; align-items: center; margin-left: 142px; }
+        .farmpro-desktop-group { display: flex; align-items: center; margin-left: clamp(45px, 6.5cqw, 90px); }
         .farmpro-header-nav { display: flex; align-items: center; gap: 24px; }
         .farmpro-header-nav a { color: inherit; font-size: .9375rem; font-weight: 650; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
         .farmpro-header-nav a { position: relative; }
         .farmpro-header-nav a:is(:hover, :focus-visible)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: linear-gradient(90deg, #198342 70%, #ff8d0a 70%); }
-        .farmpro-launch { margin: 0; color: #176044; text-align: center; font-size: clamp(1rem, 1.45cqw, 1.5rem); font-weight: 650; line-height: 1.2; text-transform: uppercase; }
+        .farmpro-launch { display: grid; justify-items: center; gap: 12px; width: min(365px, 86%); color: #176044; text-align: center; }
+        .farmpro-company-wordmark { display: block; width: 100%; height: auto; }
+        .farmpro-launch p { margin: 0; font-size: .75rem; font-weight: 700; line-height: 1.2; text-transform: uppercase; }
         .farmpro-desktop-group a { font-size: .84375rem; }
-        .farmpro-header-inner > .farmpro-launch { flex-shrink: 0; margin-left: auto; margin-right: 10px; font-size: 1.25rem; }
+        .farmpro-header-inner > .farmpro-launch { position: relative; align-self: stretch; flex-shrink: 0; width: clamp(255px, 27cqw, 365px); margin-left: auto; margin-right: 10px; }
+        .farmpro-header-inner > .farmpro-launch .farmpro-company-wordmark { position: absolute; top: 50%; transform: translateY(-50%); }
+        .farmpro-header-inner > .farmpro-launch p { position: absolute; bottom: 5px; }
         .farmpro-launch strong { color: #b74d0b; font-weight: inherit; }
-        .farmpro-launch::after { content: ""; display: block; width: 62%; height: 2px; margin: 5px auto 0; background: linear-gradient(90deg, #198342 70%, #ff8d0a 70%); }
         .farmpro-mobile-toggle, .farmpro-mobile-nav { display: none; }
         @media (max-width: 1150px) {
           .farmpro-header-inner { width: 88%; min-height: 74px; gap: 10px; justify-content: space-between; }

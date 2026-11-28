@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { contactEmail, officeAddress, officeMapUrl } from "../../contact-details";
+import { contactEmail, contactPhone, contactPhoneHref, officeAddress, officeMapUrl } from "../../contact-details";
 import { Icon } from "../home/icons";
 import "./footer.css";
 
@@ -60,7 +60,7 @@ export default function Footer() {
             <address className="farmpro-footer-contact">
               <div><ContactIcon kind="pin" /><a href={officeMapUrl} target="_blank" rel="noopener noreferrer">{officeAddress}</a></div>
               <div><ContactIcon kind="mail" /><a href={`mailto:${contactEmail}`}>{contactEmail}</a></div>
-              <div><ContactIcon kind="phone" /><a href="tel:+919696171705">+91 9696171705</a></div>
+              <div><ContactIcon kind="phone" /><a href={contactPhoneHref}>{contactPhone}</a></div>
               <div><Icon name="globe" size={23} /><span>www.farmproagri.com</span></div>
             </address>
           </div>
