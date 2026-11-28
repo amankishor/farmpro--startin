@@ -63,6 +63,7 @@
 }
 .fpm-bio .fpm-role { font-size: 1.0625rem; padding: 5px 15px; }
 .fpm-summary {
+  text-align: justify;
   margin-top: 16px;
   color: #27372d;
   font-family: "Segoe UI", system-ui, sans-serif;
