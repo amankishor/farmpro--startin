@@ -26,9 +26,11 @@ function HeroMedia({ videoSrc }) {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!videoSrc || !video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    void video.play().catch(() => {
-      // Browsers may require a click for playback with sound.
+    if (!videoSrc || !video) return;
+    void video.play().catch((error) => {
+      if (error.name !== "NotAllowedError") return;
+      video.muted = true;
+      return video.play().catch(() => {});
     });
   }, [videoSrc]);
 
@@ -42,14 +44,6 @@ function HeroMedia({ videoSrc }) {
     }, 3000);
     return () => window.clearTimeout(timer);
   }, [mode]);
-
-  function playWithSound() {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.ended) video.currentTime = 0;
-    video.muted = false;
-    void video.play().catch(() => setMode("idle"));
-  }
 
   return (
     <div className="fph-hero-media" style={mode === "playing" ? { backgroundColor: "#fff" } : { backgroundImage: `url(${imageAssets.homeHero})` }}>
@@ -66,11 +60,6 @@ function HeroMedia({ videoSrc }) {
             onPause={() => { if (!videoRef.current?.ended) setMode("idle"); }}
             onEnded={() => setMode("break")}
           />
-          {mode === "idle" && (
-            <button className="fph-video-toggle" type="button" onClick={playWithSound}>
-              Play with sound
-            </button>
-          )}
         </>
       )}
     </div>

@@ -86,21 +86,6 @@ export default function HomeStyles() {
   visibility: hidden;
 }
 .fph-hero-video.is-playing { visibility: visible; }
-.fph-video-toggle {
-  position: absolute;
-  z-index: 1;
-  left: 16px;
-  bottom: 48px;
-  padding: 9px 14px;
-  border: 1px solid #d6edb8;
-  border-radius: 999px;
-  background: #123e2a;
-  color: #fff;
-  font-size: .875rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.fph-video-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .fph-hero-panel {
   position: relative;
   isolation: isolate;
