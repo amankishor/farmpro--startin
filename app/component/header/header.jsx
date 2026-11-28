@@ -11,7 +11,7 @@ const navigation = [
 ];
 
 function LaunchNotice() {
-  return <p className="farmpro-launch">Website Under Development</p>;
+  return <p className="farmpro-launch">Website <strong>Under Development</strong></p>;
 }
 
 export default function Header() {
@@ -30,9 +30,11 @@ export default function Header() {
         .farmpro-header-nav a { color: inherit; font-size: .9375rem; font-weight: 650; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
         .farmpro-header-nav a { position: relative; }
         .farmpro-header-nav a:is(:hover, :focus-visible)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: linear-gradient(90deg, #198342 70%, #ff8d0a 70%); }
-        .farmpro-launch { margin: 0; color: inherit; font-size: .9375rem; font-weight: 650; text-transform: uppercase; }
+        .farmpro-launch { margin: 0; color: #176044; text-align: center; font-size: clamp(1rem, 1.45cqw, 1.5rem); font-weight: 650; line-height: 1.2; text-transform: uppercase; }
         .farmpro-desktop-group a { font-size: .84375rem; }
-        .farmpro-header-inner > .farmpro-launch { flex-shrink: 0; margin-left: auto; font-size: .84375rem; }
+        .farmpro-header-inner > .farmpro-launch { flex-shrink: 0; margin-left: auto; margin-right: 10px; font-size: 1.25rem; }
+        .farmpro-launch strong { color: #b74d0b; font-weight: inherit; }
+        .farmpro-launch::after { content: ""; display: block; width: 62%; height: 2px; margin: 5px auto 0; background: linear-gradient(90deg, #198342 70%, #ff8d0a 70%); }
         .farmpro-mobile-toggle, .farmpro-mobile-nav { display: none; }
         @media (max-width: 1150px) {
           .farmpro-header-inner { width: 88%; min-height: 74px; gap: 10px; justify-content: space-between; }
