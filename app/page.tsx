@@ -6,7 +6,7 @@ export default function Page() {
   return (
     <div className="fp-site">
       <Header />
-      <Home />
+      <Home videoSrc="/videos/farmpro-agritech.mp4" />
       <Footer />
     </div>
   );

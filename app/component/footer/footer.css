@@ -235,7 +235,7 @@
   border-left: 1px solid #a3bea9;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 900px) {
   .farmpro-footer-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 20px;

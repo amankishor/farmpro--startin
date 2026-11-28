@@ -52,7 +52,16 @@ export default function Header() {
         .farmpro-header-inner > .farmpro-launch p { position: absolute; bottom: 5px; }
         .farmpro-launch strong { color: #b74d0b; font-weight: inherit; }
         .farmpro-mobile-toggle, .farmpro-mobile-nav { display: none; }
-        @media (max-width: 1150px) {
+        @media (min-width: 761px) and (max-width: 1150px) {
+          .farmpro-header-inner { width: calc(100% - 24px); gap: clamp(12px, 2cqw, 22px); }
+          .farmpro-header-brand img { width: clamp(145px, 18cqw, 208px); height: 80px; }
+          .farmpro-desktop-group { margin-left: auto; }
+          .farmpro-desktop-group .farmpro-header-nav { gap: clamp(9px, 1.4cqw, 18px); }
+          .farmpro-desktop-group a { font-size: clamp(.7rem, 1.18cqw, .84375rem); }
+          .farmpro-header-inner > .farmpro-launch { width: clamp(195px, 25cqw, 285px); margin-inline: auto 0; }
+          .farmpro-header-inner > .farmpro-launch p { font-size: .6875rem; }
+        }
+        @media (max-width: 760px) {
           .farmpro-header-inner { width: 88%; min-height: 74px; gap: 10px; justify-content: space-between; }
           .farmpro-header-brand img { width: clamp(100px, 30cqw, 200px); height: 74px; }
           .farmpro-desktop-group, .farmpro-header-inner > .farmpro-launch { display: none; }

@@ -70,6 +70,8 @@ export default function HomeStyles() {
   position: relative;
   min-width: 0;
   overflow: hidden;
+  background-position: 69% center;
+  background-size: cover;
   border-right: 4px solid #a8d865;
   border-radius: 0 14% 16% 0 / 0 50% 52% 0;
 }
@@ -78,9 +80,27 @@ export default function HomeStyles() {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 69% center;
+  padding-inline: 2%;
+  object-fit: contain;
+  object-position: center;
+  visibility: hidden;
 }
+.fph-hero-video.is-playing { visibility: visible; }
+.fph-video-toggle {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  bottom: 48px;
+  padding: 9px 14px;
+  border: 1px solid #d6edb8;
+  border-radius: 999px;
+  background: #123e2a;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fph-video-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .fph-hero-panel {
   position: relative;
   isolation: isolate;

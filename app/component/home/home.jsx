@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { imageAssets } from "./imageAssets";
 import HomeStyles from "./HomeStyles";
 import CompanyPhilosophy from "./CompanyValues";
@@ -20,6 +20,64 @@ const heroSlides = [
   },
 ];
 
+function HeroMedia({ videoSrc }) {
+  const videoRef = useRef(null);
+  const [mode, setMode] = useState("idle");
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!videoSrc || !video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    void video.play().catch(() => {
+      // Browsers may require a click for playback with sound.
+    });
+  }, [videoSrc]);
+
+  useEffect(() => {
+    if (mode !== "break") return;
+    const timer = window.setTimeout(() => {
+      const video = videoRef.current;
+      if (!video) return;
+      video.currentTime = 0;
+      void video.play().catch(() => setMode("idle"));
+    }, 3000);
+    return () => window.clearTimeout(timer);
+  }, [mode]);
+
+  function playWithSound() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.ended) video.currentTime = 0;
+    video.muted = false;
+    void video.play().catch(() => setMode("idle"));
+  }
+
+  return (
+    <div className="fph-hero-media" style={mode === "playing" ? { backgroundColor: "#fff" } : { backgroundImage: `url(${imageAssets.homeHero})` }}>
+      {videoSrc && (
+        <>
+          <video
+            ref={videoRef}
+            className={mode === "playing" ? "fph-hero-video is-playing" : "fph-hero-video"}
+            aria-label="FarmPro Agritech company video"
+            src={videoSrc}
+            preload="metadata"
+            playsInline
+            onPlaying={() => setMode("playing")}
+            onPause={() => { if (!videoRef.current?.ended) setMode("idle"); }}
+            onEnded={() => setMode("break")}
+          />
+          {mode === "idle" && (
+            <button className="fph-video-toggle" type="button" onClick={playWithSound}>
+              Play with sound
+            </button>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+/** @param {{ videoSrc?: string }} [props] */
 export default function HomePage({ videoSrc } = {}) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [focused, setFocused] = useState(false);
@@ -54,18 +112,7 @@ export default function HomePage({ videoSrc } = {}) {
           if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
         }}
       >
-        <div className="fph-hero-media" aria-hidden="true">
-          <video
-            className="fph-hero-video"
-            src={videoSrc || undefined}
-            poster={imageAssets.homeHero}
-            autoPlay={Boolean(videoSrc)}
-            preload={videoSrc ? "metadata" : "none"}
-            muted
-            loop
-            playsInline
-          />
-        </div>
+        <HeroMedia videoSrc={videoSrc} />
         <div className="fph-hero-panel">
           <div aria-live={focused ? "polite" : "off"}>
             <div className="fph-hero-copy" key={slide.name}>
