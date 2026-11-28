@@ -13,6 +13,9 @@ export default function ManagementPage() {
     <>
       <Header />
       <Management />
+      <p className="fpm-footer-statement">
+        Let us work together, grow together and succeed together — ethically, transparently and sustainably.
+      </p>
       <Footer />
     </>
   );

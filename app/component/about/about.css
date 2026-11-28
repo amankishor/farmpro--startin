@@ -1,111 +1,80 @@
+@font-face {
+  font-family: Poppins;
+  src: url("/fonts/poppins-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/fonts/open-sans-latin-variable.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 .farmpro-about {
-  --about-green: #104919;
-  --about-leaf: #27820e;
-  --about-orange: #c74600;
-  background: linear-gradient(140deg, #fbf6e8, #fff 60%);
-  color: #18211a;
-  line-height: 1.45;
-  padding-bottom: 0;
+  --about-green: #145521;
+  --about-orange: #f57810;
+  padding: clamp(22px, 3.75cqw, 50px) 4.5%;
+  background: #f5f7f7;
+  color: #202520;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-size: clamp(1rem, 1.35cqw, 1.125rem);
+  line-height: 1.55;
 }
-.farmpro-about :is(h1, h2, h3, p, ul) { margin: 0; }
-.farmpro-about ul { padding: 0; list-style: none; }
-.farmpro-about :is(h1, h2, h3) { color: #092f15; font-weight: 850; line-height: 1.05; letter-spacing: -.035em; }
-.farmpro-about h2 { font-size: clamp(1.65rem, 2.8cqw, 2.55rem); }
-.farmpro-about em { color: var(--about-orange); font-style: normal; }
-.farmpro-about :is(#our-story, #management) { scroll-margin-top: 108px; }
-.farmpro-about-wrap { width: min(1280px, 91%); margin-inline: auto; }
-.farmpro-about-hero {
-  display: grid;
-  grid-template-columns: minmax(0, .84fr) minmax(0, 1fr);
-  align-items: stretch;
-  max-width: 1338px;
+
+.farmpro-about-sheet {
+  width: min(1120px, 100%);
   margin-inline: auto;
+  padding: clamp(20px, 3.25cqw, 40px);
+  border: 1px solid #d4d9d6;
+  border-radius: clamp(15px, 2cqw, 23px);
+  background: #fff;
+  box-shadow: 0 9px 24px #182b1e0d;
 }
-.farmpro-about-intro { padding: clamp(28px, 3cqw, 48px) 0 26px max(8.2%, calc((100cqw - 1280px) / 2)); }
-.farmpro-about .farmpro-about-label {
-  display: flex;
-  width: fit-content;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-  color: #226c13;
-  font-size: .875rem;
-  font-weight: 800;
-  letter-spacing: .13em;
+
+.farmpro-about-sheet :is(h1, h2) {
+  margin: 0 0 12px;
+  color: var(--about-green);
+  font-family: Poppins, "Open Sans", Arial, sans-serif;
+  font-size: clamp(1.55rem, 2.55cqw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.18;
+}
+
+.farmpro-about-sheet :is(h1, h2)::after {
+  display: block;
+  width: 45px;
+  height: 3px;
+  margin-top: 8px;
+  background: var(--about-orange);
+  content: "";
+}
+
+.farmpro-about-tagline {
+  margin: 0;
+  font-size: clamp(.95rem, 1.5cqw, 1.2rem);
+  font-weight: 750;
+  line-height: 1.4;
   text-transform: uppercase;
 }
-.farmpro-about-label::after { content: ""; width: 36px; height: 2px; background: linear-gradient(90deg, #23850e, #a8d368); }
-.farmpro-about h1 { position: relative; top: -10px; font-size: clamp(3rem, 5.5cqw, 5.4rem); }
-.farmpro-about-intro h2 { color: var(--about-green); font-style: italic; font-size: clamp(1.2rem, 2.1cqw, 1.6rem); margin-bottom: 10px; }
-.farmpro-about-story, .farmpro-about-capabilities { display: grid; align-items: center; gap: clamp(20px, 3cqw, 42px); padding-block: 20px; }
-.farmpro-about-story { grid-template-columns: minmax(0, .58fr) minmax(0, 1fr); }
-.farmpro-about-story-photo { position: relative; min-height: 245px; align-self: stretch; isolation: isolate; }
-.farmpro-about-story-photo::before { content: ""; position: absolute; inset: 14px 8% 25px 0; background: #4c9f0c; transform: skewX(-13deg); border-radius: 35px; }
-.farmpro-about-story-photo img { object-fit: cover; object-position: center 42%; border-radius: 26% 11% 25% 9% / 25% 17% 21% 17%; clip-path: polygon(14% 0, 100% 0, 85% 100%, 0 100%); }
-.farmpro-about-story h2 { font-size: clamp(1.55rem, 2.65cqw, 2.25rem); margin-bottom: 9px; }
-.farmpro-about .farmpro-about-highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 14px; padding: 12px 4px; border-radius: 23px; background: linear-gradient(105deg, #eff7e8, #e3efdf); text-align: center; }
-.farmpro-about-highlights li { display: grid; justify-items: center; gap: 2px; padding-inline: 6px; }
-.farmpro-about-highlights li + li { border-left: 1px solid #91af8d; }
-.farmpro-about-highlights svg { color: var(--about-leaf); }
-.farmpro-about-highlights span { font-size: .875rem; }
-.farmpro-about-capabilities h2 { margin-bottom: 10px; }
-@media (max-width: 760px) {
-  .farmpro-about-hero, .farmpro-about-story, .farmpro-about-capabilities { grid-template-columns: 1fr; }
-  .farmpro-about-intro { padding: 24px 4.5%; }
-  .farmpro-about-story-photo { min-height: clamp(210px, 58cqw, 300px); }
-}
-@media (max-width: 500px) {
-  .farmpro-about .farmpro-about-highlights { grid-template-columns: repeat(2, 1fr); gap: 13px 0; }
-  .farmpro-about-highlights li:nth-child(odd) { border-left: 0; }
+
+.farmpro-about-gateway {
+  margin: 5px 0 18px;
+  font-size: clamp(1rem, 1.5cqw, 1.2rem);
+  font-weight: 600;
 }
 
-.farmpro-about-hero { background: radial-gradient(ellipse at 18% 42%, #fffaf0, #f8f0dd); overflow: hidden; }
-.farmpro-about-intro { position: relative; z-index: 1; padding-top: clamp(32px, 5cqw, 76px); padding-bottom: clamp(28px, 4cqw, 58px); }
-.farmpro-about .farmpro-about-intro > p { max-width: 47ch; margin-left: 15px; }
-.farmpro-about h1, .farmpro-about-capabilities h2 { font-family: Georgia, serif; }
-.farmpro-about h1 em { color: inherit; position: relative; }
-.farmpro-about h1 em::after { position: absolute; content: ""; inset: auto 0 -.03em; height: .15em; border-radius: 50%; border-top: 3px solid #ef6608; }
-.farmpro-about-intro h2 { border-left: 3px solid #6fa629; padding-left: 12px; }
-.farmpro-about-field { position: relative; min-height: 350px; overflow: hidden; margin-left: -7%; border-radius: 48% 0 0 0 / 100% 0 0 0; border-left: 7px solid #77a82f; }
-.farmpro-about-field img, .farmpro-about-collage img, .farmpro-about-commitment-photo img { object-fit: cover; }
-.farmpro-about-field img { object-position: center 53%; }
-.farmpro-about-story { padding-block: clamp(22px, 4cqw, 54px); }
-.farmpro-about-story h2 em { display: block; }
-.farmpro-about-story h2::after { content: ""; display: block; width: 54px; height: 4px; margin: 12px 0; border-radius: 3px; background: linear-gradient(90deg, #276018, #86bc36); }
-.farmpro-about-story-photo img { border-radius: 45% 15% 35% 12% / 40% 18% 40% 16%; }
-.farmpro-about-capabilities { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); padding: clamp(26px, 4cqw, 56px) 0; border-block: 1px solid #dce9d5; }
-.farmpro-about-capabilities h2 { font-size: clamp(2.9rem, 5.3cqw, 5rem); }
-.farmpro-about-capabilities h2 em { color: var(--about-green); font-style: italic; }
-.farmpro-about .farmpro-about-focus-copy { position: relative; margin-top: 16px; }
-.farmpro-about-focus-copy::before { content: ""; position: absolute; inset: 0 auto 0 -12px; width: 3px; background: #629331; }
-.farmpro-about-capabilities .farmpro-about-highlights { background: transparent; }
-.farmpro-about-capabilities .farmpro-about-highlights svg { box-sizing: content-box; padding: 10px; background: #eaf3d9; border-radius: 14px; }
-.farmpro-about-collage { min-height: 340px; height: 100%; max-height: 520px; display: grid; grid-template: 1fr 1fr / 1fr .95fr; gap: 3px; }
-.farmpro-about-collage > div { position: relative; overflow: hidden; border-radius: 64% 0 64% 0 / 55% 0 55% 0; }
-.farmpro-about-collage > div:first-child { grid-row: span 2; margin-block: 12%; }
-.farmpro-about-collage > div:last-child { left: -10%; }
-.farmpro-about-direction { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-block: 26px 16px; }
-.farmpro-about-direction section { min-height: 180px; padding: 24px; border-radius: 30px 18px 58px 22px; background-size: cover; background-position: center; }
-.farmpro-about-direction p { max-width: 38ch; }
-.farmpro-about-direction h2, .farmpro-about-commitment h2 { display: flex; align-items: center; flex-wrap: wrap; gap: .23em; margin-bottom: 8px; font-size: clamp(1.65rem, 2.8cqw, 2.35rem); }
-.farmpro-about-direction h2 svg, .farmpro-about-commitment h2 svg { color: var(--about-leaf); }
-.farmpro-about-mission, .farmpro-about-mission h2 { color: white; }
-.farmpro-about-mission h2 :is(svg, em) { color: #ffad3b; }
-.farmpro-about-commitment { display: grid; grid-template-columns: minmax(0, .56fr) minmax(0, 1fr); overflow: hidden; margin-bottom: 26px; border-radius: 27px; background: linear-gradient(110deg, #eff5e2, #fcf8ed); }
-.farmpro-about-commitment-photo { position: relative; min-height: 160px; overflow: hidden; border-radius: 0 53% 0 0 / 0 95% 0 0; }
-.farmpro-about-commitment-copy { align-self: center; padding: 22px; }
-@media (max-width: 760px) {
-  .farmpro-about-field { min-height: clamp(200px, 53cqw, 340px); margin-left: 0; border-radius: 22% 0 0 0 / 40% 0 0 0; }
-  .farmpro-about-capabilities, .farmpro-about-direction, .farmpro-about-commitment { grid-template-columns: 1fr; }
-  .farmpro-about-collage { min-height: clamp(220px, 62cqw, 345px); }
+.farmpro-about :is(.farmpro-about-copy, .farmpro-about-focus) p { margin: 0; }
+.farmpro-about :is(.farmpro-about-copy, .farmpro-about-focus) p + p { margin-top: 13px; }
+
+.farmpro-about-focus {
+  margin-top: clamp(18px, 2.3cqw, 29px);
+  padding-top: clamp(15px, 2cqw, 25px);
+  border-top: 1px solid #ccd3cf;
 }
 
-@media (min-width: 1100px) {
-  .farmpro-about-hero { aspect-ratio: 1338 / 481; }
-  .farmpro-about-intro { padding: 0 12px 0 7.2%; align-self: center; }
-  .farmpro-about-intro h1 { font-size: clamp(3.4rem, 6.15cqw, 5.15rem); }
-  .farmpro-about-intro h2 { max-width: 25ch; margin-top: 16px; }
-  .farmpro-about .farmpro-about-intro > p { max-width: 43ch; line-height: 1.36; }
-  .farmpro-about-field { margin-left: -21%; border-radius: 52% 0 0 0 / 100% 0 0 0; }
-  .farmpro-about-field::after { content: ""; position: absolute; inset: auto -8% -31px 17%; height: 58px; border-radius: 58% 43% 0 0 / 100% 100% 0 0; background: #fbf5e6; box-shadow: 0 -4px 0 #fdf9e9; pointer-events: none; }
-}
+.farmpro-about :is(#our-story, #what-we-do) { scroll-margin-top: 100px; }

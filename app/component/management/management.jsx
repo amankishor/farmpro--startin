@@ -2,15 +2,6 @@ import Image from "next/image";
 import { Icon } from "../home/icons";
 import "./management.css";
 
-const markets = ["USA", "China", "Japan", "Europe", "South America"];
-
-const expertise = [
-  ["Partnerships & sourcing", "Develops win-win business partnerships and long-term global sourcing alliances, matching the right products to the right markets."],
-  ["Molecule development", "Drives end-to-end development, from identifying a molecule to its commercial launch."],
-  ["Manufacturing, EHS & compliance", "Cost-competitive manufacturing with a strong focus on Environment, Health & Safety, backed by hands-on regulatory expertise for timely registrations and launches."],
-  ["Growth & investment", "Led multi-fold business growth, facilitated venture capital investments and established two strategic Japanese collaborations and joint ventures."],
-];
-
 const leadershipHighlights = [
   ["shield", "Industry Experience", "Global agrochemical expertise"],
   ["globe", "Global Collaborations", "International markets and business alliances"],
@@ -23,23 +14,6 @@ const leadershipHighlights = [
 export default function Management() {
   return (
     <main id="main-content" className="farmpro-management">
-      <div className="fpm-page-title-wrap">
-        <header className="fpm-page-title">
-          <div className="fpm-title-line">
-            <h1>Leadership &amp; <em>Management</em></h1>
-            <Image src="/images/optimized/farmpro-management-leaves.webp" alt="" width={40} height={28} />
-          </div>
-          <ul aria-label="Leadership priorities">
-            <li>Experience</li>
-            <li>Expertise</li>
-            <li>Partnerships</li>
-            <li>Growth</li>
-          </ul>
-        </header>
-        <div className="fpm-title-field" aria-hidden="true">
-          <Image src="/images/optimized/farmpro-management-field-v2.webp" alt="" fill sizes="(max-width: 760px) 92vw, 44vw" />
-        </div>
-      </div>
       <article className="fpm-profile" aria-labelledby="fpm-founder-name">
         <div className="fpm-photo-track">
           <div className="fpm-photo-column">
@@ -52,36 +26,24 @@ export default function Management() {
                 sizes="(max-width: 760px) 92vw, min(36vw, 430px)"
               />
             </figure>
-            <p className="fpm-experience"><strong>25+ years</strong> in the global agrochemical industry</p>
+            <div className="fpm-photo-caption">
+              <p className="fpm-founder-name">Abhishek Aggarwal</p>
+              <p className="fpm-role"><Icon name="people" size={17} /> Founder &amp; Managing Director</p>
+              <blockquote>“We build businesses through partnerships, not just transactions.”</blockquote>
+            </div>
           </div>
         </div>
         <div className="fpm-bio">
-          <h2 id="fpm-founder-name">Abhishek Aggarwal</h2>
-          <p className="fpm-role"><Icon name="people" size={17} /> Founder &amp; Managing Director</p>
+          <h1 id="fpm-founder-name" className="fpm-founder-name">Abhishek Aggarwal</h1>
+          <p className="fpm-role"><Icon name="people" size={17} /> FOUNDER &amp; MD</p>
           <div className="fpm-summary">
-            <p>Over <strong>25 years of experience in the global agrochemical industry</strong>, backed by extensive expertise in international collaborations, strategic business partnerships, agrochemical manufacturing, molecule development and regulatory affairs.</p>
-            <p>A strong focus on identifying emerging business opportunities, building long-term global alliances and delivering differentiated agrochemical products that create sustainable value for customers and strategic partners.</p>
-          </div>
-          <section className="fpm-markets" aria-labelledby="fpm-markets-title">
-            <h2 id="fpm-markets-title">Global Collaborations &amp; International Expertise</h2>
-            <p>Extensive experience in establishing international business relationships and strategic collaborations across major global markets. Deep understanding of international market dynamics, global sourcing opportunities and cross-border business development.</p>
-            <ul>
-              {markets.map((market) => <li key={market}>{market}</li>)}
-            </ul>
-          </section>
-          <div className="fpm-expertise">
-            {expertise.map(([title, description]) => (
-              <section key={title}>
-                <h2>{title}</h2>
-                <p>{description}</p>
-              </section>
-            ))}
+            <p>With over 25 years of experience in the global agrochemical industry, Mr. Abhishek Aggarwal brings extensive expertise in international collaborations, particularly across the USA, China, Japan, Europe and South America.</p>
+            <p>His core strengths include developing win-win business partnerships, establishing long-term global sourcing alliances, identifying the right products for the right markets, and driving end-to-end molecule development from identification to commercial launch.</p>
+            <p>He also brings extensive experience in cost-competitive agrochemical manufacturing, with a strong focus on EHS (Environment, Health &amp; Safety), along with hands-on expertise in regulatory affairs and compliance, which play a critical role in ensuring timely molecule registrations and commercial launches.</p>
+            <p>Throughout his career, he has played a pivotal role in driving multi-fold business growth, facilitating venture capital investments, and establishing two strategic Japanese collaborations and joint ventures.</p>
+            <p>As Founder &amp; Managing Director of FarmPro, he is responsible for shaping the company’s vision and strategic direction, spearheading business expansion, building long-term global alliances, creating growth opportunities for strategic partners, and developing a sustainable, professionally managed agrochemical business in India.</p>
           </div>
         </div>
-<section className="fpm-company-role">
-          <h2>Role at FarmPro</h2>
-          <p>Shapes the company’s vision and strategic direction, leads business expansion, builds long-term global alliances and creates growth opportunities for strategic partners, developing a sustainable, professionally managed agrochemical business in India.</p>
-        </section>
         <section className="fpm-credentials" aria-label="Founder credentials">
           <div>
             <span className="fpm-credential-icon"><Icon name="clipboard" size={28} /></span>
@@ -95,6 +57,9 @@ export default function Management() {
                 <ul>
                   <li>Harvard University – Global Business</li>
                   <li>Indian Institute of Law – Patent and Infringement</li>
+                  <li>Chinese Language – HSK Level 2</li>
+                  <li>Independent Director – Indian Institute of Corporate Affairs</li>
+                  <li>Strategies for Growth – IIM Ahmedabad, India</li>
                 </ul>
               </div>
             </div>
