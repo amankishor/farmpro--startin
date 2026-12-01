@@ -1,10 +1,14 @@
 @import "tailwindcss";
 
-html { background: #f2f3ee; }
+html {
+  background: #f2f3ee;
+  container-type: inline-size;
+}
 
 body {
   /* Match the usable desktop width of the laptop layout at 100% zoom. */
   max-width: 1350px;
+  zoom: max(1, calc(100cqw / 1350px));
   margin-inline: auto;
   container-type: inline-size;
   overflow-x: clip;
